@@ -4,6 +4,28 @@ Transformer Explainer is an interactive visualization tool designed to help anyo
 [![MIT license](http://img.shields.io/badge/license-MIT-brightgreen.svg)](http://opensource.org/licenses/MIT)
 [![arxiv badge](https://img.shields.io/badge/arXiv-2408.04619-red)](https://arxiv.org/abs/2408.04619)
 
+## Superframes activation patches
+
+Open the [Qwen block 47 page](static/superframes/qwen-block-47.html) in a browser from a local checkout of this branch to compare “distant” and “nearby” at the same prompt position. Both words open side by side at dimensions 0–2. Change the first dimension to inspect the full 4,096-coordinate recording, or show the raw updates that were added at each sublayer. The block diagram below the table marks where the donor state was copied.
+
+The page navigation also opens two Gemma 3 4B examples. Follow a one-word copy from “beside” to “about”, then select **Inspect dimension** to compare the block 17 donor and recipient with the block 18 readouts. The two-word diagram follows “changes position” into “stays put” through to the answer scores.
+
+To serve just these examples, run this command from the checkout and open [Qwen block 47](http://127.0.0.1:4179/superframes/qwen-block-47.html). The pages replay recorded activations and run offline.
+
+```sh
+python3 -m http.server 4179 --bind 127.0.0.1 --directory static
+```
+
+In the full app, choose **Superframes examples** in the top bar. The original GPT-2 explainer and its citation follow below.
+
+### Source and evidence
+
+The Gemma coordinate strips adapt Polo Club’s canvas color renderer. Its Inspect dimension view adapts the curved token connector. The Qwen block diagram ports the closed ribbon geometry. The upstream components and MIT notice are preserved at the [reference revision](https://github.com/poloclub/transformer-explainer/tree/bfe50afba10b9b560b84143ee1107d977defa74f), including [VectorCanvas.svelte](https://github.com/poloclub/transformer-explainer/blob/bfe50afba10b9b560b84143ee1107d977defa74f/src/components/common/VectorCanvas.svelte), [Sankey.svelte](https://github.com/poloclub/transformer-explainer/blob/bfe50afba10b9b560b84143ee1107d977defa74f/src/components/Sankey.svelte#L615-L636) and the [MIT license](static/superframes/LICENSE.txt).
+
+Superframes supplies the token-lane copy diagrams, profiles, numeric grids, coordinate controls, block schematic and score comparisons. The Gemma examples read the original little-endian float32 activation rows and recorded comparisons from the moving-book experiments. RMS measures the difference across all 2,560 coordinates at the same word and block.
+
+The Qwen trace contains five recorded BF16 rows for each word at zero-based position 39. They follow the block input, attention update, state after attention, feed-forward update and block output. Both answer continuations gave identical prefix rows. The residual additions reproduce the recorded states at BF16 precision, and the nearby output matches the 4,096 values injected into the distant run after block 47. The answer margin sums token log probabilities for “Yes.” and “No.”, including their periods, and subtracts the No sum from the Yes sum. The [trace data](static/superframes/qwen-block-47-data.js) includes the checkpoint revision and measured margins.
+
 <a href="https://youtu.be/TFUc41G2ikY" target="_blank"><img width="100%" src='https://github.com/user-attachments/assets/0a4d8888-6555-4df5-bc71-77f1299115c3'></a>
 
 ## Live Demo
@@ -20,15 +42,15 @@ _Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems._
 
 #### Prerequisites
 
-- Node.js v20 or higher
+- Node.js v20.19+, v22.12+, or v24+
 - NPM v10 or higher
 
 #### Steps
 
 ```bash
-git clone https://github.com/poloclub/transformer-explainer.git
+git clone --depth 1 --branch feature/superframes-activation-patches https://github.com/cr625/transformer-explainer.git
 cd transformer-explainer
-npm install
+npm ci
 npm run dev
 ```
 

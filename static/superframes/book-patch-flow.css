@@ -1,0 +1,57 @@
+#moving-book-activation .patch-flow {
+  --donor: #842f42;
+  --recipient: #285d57;
+  --subtle-line: #cfc6c5;
+}
+.patch-flow .flow-steps {display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .65rem; padding: .35rem 0; position: sticky; top: 0; z-index: 2; background: white}
+#moving-book-activation .flow-steps button {border-radius: 1.25rem; padding: .4rem .95rem; font-weight: 600}
+#moving-book-activation .flow-steps button[aria-pressed="true"] {background: #363033; border-color: #363033; color: white}
+.patch-flow .flow-figure, .patch-flow .flow-downstream {border-top: 2px solid var(--ink); padding-top: .8rem}
+.patch-flow .flow-heading {display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem}
+.patch-flow .flow-heading p, .patch-flow .flow-downstream > p {color: var(--muted)}
+.patch-flow .flow-heading input {width: 6.2rem; min-height: 2.25rem; padding: .3rem .5rem; font: inherit; border: 1px solid #a89a9b; border-radius: .3rem}
+.patch-flow .flow-swap {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); position: relative; margin-top: .9rem}
+.patch-flow .flow-swap section {min-width: 0; border-top: 3px solid var(--donor); background: #faf3f4; padding: .7rem 1rem .85rem}
+.patch-flow .flow-swap .flow-recipient {border-color: var(--recipient); background: #f2f6f4}
+.patch-flow :is(.flow-donor,.flow-recipient) h3 {margin: 0; color: #594e50; font-size: .88rem; font-weight: 600}
+.patch-flow .flow-phrase {font-size: clamp(1.12rem, 2.1vw, 1.55rem); letter-spacing: -.016em; margin: .15rem 0 .65rem !important}
+.patch-flow .flow-recipient mark {color: var(--recipient) !important; background: #d9e8e3 !important}
+.patch-flow .flow-strip {margin: .46rem 0 .12rem}
+.patch-flow .flow-reading {display: flex; justify-content: space-between; flex-wrap: wrap; gap: .12rem .65rem; margin-bottom: .16rem; font-size: .89rem}
+.patch-flow .flow-reading strong, .patch-flow .flow-totals {font-variant-numeric: tabular-nums}
+.patch-flow .flow-map {position: relative; width: 100%}
+.patch-flow .flow-map canvas {display: block; width: 100%; height: 2rem; outline: 1px solid var(--subtle-line); cursor: crosshair}
+.patch-flow .flow-cursor {position: absolute; width: .44rem; height: .44rem; border-radius: 50%; border: 1px solid white; background: #1f191a; box-shadow: 0 0 0 1px #211b1d; transform: translate(-50%,-50%); pointer-events: none}
+.patch-flow .flow-wire {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1}
+.patch-flow .flow-key, .patch-flow .flow-credit, .patch-flow .flow-footnote {color: var(--muted); font-size: .86rem}
+#moving-book-activation .flow-key {display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .65rem}
+.patch-flow .flow-gradient {width: 4.5rem; height: .68rem; border: 1px solid #9f9798; background: linear-gradient(90deg,#276684,#faf7f5,#842f42)}
+#moving-book-activation .flow-caption {margin: .55rem 0 .95rem; font-weight: 600}
+.patch-flow .flow-downstream {border-color: var(--recipient)}
+.patch-flow .flow-followers {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; margin: .7rem 0 .5rem}
+.patch-flow .flow-word {border: 1px solid #c5d2ce; border-radius: .2rem; padding: .55rem .9rem .65rem}
+.patch-flow .flow-word-heading, .patch-flow .flow-totals {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .6rem}
+.patch-flow .flow-word-heading h3 {margin: 0; font-size: 1.38rem; color: var(--recipient)}
+.patch-flow .flow-word-heading span {font-size: .85rem; color: var(--muted)}
+#moving-book-activation .flow-totals {margin-top: .55rem; padding-top: .4rem; border-top: 1px solid #ced9d5; color: var(--recipient); font-size: .93rem}
+#moving-book-activation .flow-credit {margin: .85rem 0 .3rem}
+.patch-flow .diagram-return {display: inline-block; margin: .2rem 0 .35rem}
+#moving-book-activation.show-diagram .controls {display: none}
+#moving-book-activation.show-diagram header p {max-width: 84ch}
+.word-diagram .diagram-toolbar {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem 1rem; padding: .85rem 0 .9rem}
+.word-diagram .diagram-steps {display: flex; flex-wrap: wrap; gap: .2rem; padding: .2rem; border: 1px solid #dad5cf; border-radius: .45rem; background: #f7f6f3}
+#moving-book-activation .diagram-steps button {min-height: 2rem; border: 1px solid transparent; background: transparent; font-size: .91rem; font-weight: 550; padding: .35rem .68rem}
+#moving-book-activation .diagram-steps button[aria-pressed="true"] {color: white; background: #42363a}
+.word-diagram .diagram-inspect {font-weight: 650; font-size: .96rem}
+#moving-book-activation [data-role="diagram-headline"] {margin: .1rem 0 .7rem; font-size: clamp(1.08rem, 2vw, 1.35rem)}
+#moving-book-activation .diagram-units {max-width: 97ch; margin: .7rem 0; color: #554e50; font-size: .92rem}
+#moving-book-activation .diagram-reading {margin-top: .35rem; max-width: 90ch}
+@container (max-width: 40rem) {
+  .patch-flow .flow-swap, .patch-flow .flow-followers {grid-template-columns: minmax(0,1fr); gap: .65rem}
+  .patch-flow .flow-wire {display: none}
+  .patch-flow .flow-steps {gap: .3rem}
+  #moving-book-activation .flow-steps button {padding: .42rem .67rem; font-size: .9rem}
+  .patch-flow .flow-heading {flex-wrap: wrap; gap: .45rem}
+  .patch-flow .flow-heading label {display: flex !important; align-items: center; gap: .6rem !important}
+  .patch-flow .flow-swap section {padding: .55rem .8rem}
+}

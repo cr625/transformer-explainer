@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen block 47 · Superframes Transformer Explainer</title>
+  <link rel="stylesheet" href="superframes.css">
+  <script defer src="qwen-block-47-data.js"></script>
+  <script defer src="qwen-block-47.js"></script>
+</head>
+<body>
+  <nav class="example-nav" aria-label="Superframes examples">
+    <a href="qwen-block-47.html" aria-current="page">Qwen block 47</a>
+    <a href="book-activation-patch.html?view=diagram#text-beside-about">Gemma one-word copy</a>
+    <a href="book-activation-patch.html?view=diagram&amp;stage=before#changes-position-stays-put">Gemma two-word copy</a>
+  </nav>
+  <main class="qwen">
+    <header>
+      <p class="model">Qwen3-235B-A22B-Instruct-2507 · Block 47 of 94</p>
+      <h1>How does block 47 change “distant” and “nearby”?</h1>
+      <p>A book starts beside an elephant and is carried to a <strong>distant</strong> room. A second run changes that word to <strong>nearby</strong>. Follow the state at the same token position through both unaided runs.</p>
+    </header>
+    <section aria-labelledby="trace-title">
+      <div class="trace-heading">
+        <div><h2 id="trace-title">Recorded states at position 39</h2>
+          <p>Each column follows one word. Values are rounded to four decimal places.</p></div>
+        <label>First dimension <input id="dimension" type="number" min="0" max="4095" step="1" value="0"></label>
+      </div>
+      <table class="trace">
+        <thead><tr>
+          <th scope="col">Block stage</th>
+          <th scope="col" class="recipient"><small>Recipient</small>“distant”</th>
+          <th scope="col" class="donor"><small>Donor</small>“nearby”</th>
+        </tr></thead>
+        <tbody id="stages"></tbody>
+      </table>
+      <div class="trace-options">
+        <label><input type="checkbox" id="updates"> Show the two updates before addition</label>
+        <span>4,096 dimensions per word · BF16</span>
+      </div>
+    </section>
+    <section class="outcome" aria-labelledby="patch-title">
+      <h2 id="patch-title">Copy “nearby” into the “distant” run</h2>
+      <p>After the feed-forward addition, the patch replaces all 4,096 values at position 39 with the donor output. The recipient still reads “distant room”.</p>
+      <p id="margin"></p>
+    </section>
+    <figure>
+      <a href="qwen-block-47.png"><img src="qwen-block-47.png" width="2292" height="792" alt="Architecture of block 47. The attention and feed-forward branches each add an update to the residual state. The patch replaces the output after the second addition. The diagram shows dimensions 0–2."></a>
+      <figcaption>Block 47 inside Qwen. The two plus signs mark residual additions. <a href="qwen-block-47.png">Open the full-size diagram</a>.</figcaption>
+    </figure>
+    <footer>Superframes moving-book experiment. Connector geometry adapted from Polo Club of Data Science’s <a href="https://github.com/poloclub/transformer-explainer/blob/bfe50afba10b9b560b84143ee1107d977defa74f/src/components/Sankey.svelte#L615-L636">Transformer Explainer</a>. <a href="LICENSE.txt">MIT license</a>.</footer>
+  </main>
+</body>
+</html>

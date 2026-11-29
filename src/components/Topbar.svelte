@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { page } from '$app/stores';
+	import { base } from '$app/paths';
 	import InputForm from '~/components/InputForm.svelte';
 	import { ga } from '~/utils/event';
 	import Sampling from '~/components/Sampling.svelte';
@@ -24,6 +25,11 @@
 		</div>
 	</div>
 	<div class="icons flex items-center gap-3">
+		<a
+			href={base + '/superframes/qwen-block-47.html'}
+			data-sveltekit-reload
+			class="whitespace-nowrap text-sm font-semibold underline">Superframes examples</a
+		>
 		<!-- arxiv -->
 		<a
 			href="https://dl.acm.org/doi/pdf/10.1145/3772318.3791725"
