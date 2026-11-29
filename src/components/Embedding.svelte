@@ -32,6 +32,7 @@
 	setContext('block-id', 'embedding');
 
 	const blockId = getContext('block-id');
+	const qwenLayout = getContext<boolean>('qwen-original-layout');
 
 	let isEmbeddingExpanded = false;
 
@@ -174,7 +175,7 @@
 		data-click="embedding-step-title"
 	>
 		<div class="title-text flex w-max items-center gap-1">
-			Embedding
+			{qwenLayout ? 'Block input' : 'Embedding'}
 			<ZoomInOutline></ZoomInOutline>
 		</div>
 	</div>

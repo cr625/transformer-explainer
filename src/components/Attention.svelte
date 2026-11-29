@@ -10,6 +10,7 @@
 		attentionHeadIdx
 	} from '~/store';
 	import classNames from 'classnames';
+	import Matrix from './common/Matrix.svelte';
 	import AttentionMatrix from '~/components/AttentionMatrix.svelte';
 
 	import { setContext, getContext } from 'svelte';
@@ -21,6 +22,11 @@
 
 	setContext('block-id', 'attention');
 	const blockId = getContext('block-id');
+	const qwenLayout = getContext<boolean>('qwen-original-layout');
+	// The last two lanes are alternative modifiers at position 39 in independent runs.
+	$: visibleMask = qwenLayout ? $tokens.map((_, query) =>
+		$tokens.map((_, key) => Number(key <= query && !(query === $tokens.length - 1 && key === query - 1)))
+	) : [];
 	$: isAttentionExpanded = $expandedBlock.id === blockId;
 
 	const queryHeadVectorColor = 'bg-blue-400';
@@ -126,7 +132,16 @@
 						</div>
 					</div>
 					<div class="resize-watch attention-matrix flex">
-						<AttentionMatrix />
+						{#if qwenLayout}
+							<div class="attention-matrix attention-initial attention-out">
+								<Matrix className="main" data={visibleMask}
+									cellHeight={13} cellWidth={13} rowGap={3} colGap={3} shape="circle" showSize={false}
+									colorScale={(allowed) => allowed ? '#b2a6d0' : '#ececf1'} />
+								<div class="mask-label">Causal mask</div>
+							</div>
+						{:else}
+							<AttentionMatrix />
+						{/if}
 					</div>
 					<div class="head-out mx-[2rem]">
 						<div class="column out">
@@ -151,6 +166,7 @@
 </div>
 
 <style lang="scss">
+	.mask-label {color:#666078; font-size:.78rem; text-align:center; margin-top:.25rem}
 	.attention-matrix,
 	.head-title {
 		z-index: $COLUMN_TITLE_INDEX;

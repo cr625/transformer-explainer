@@ -19,26 +19,26 @@
 	export let shape: 'circle' | 'rect' = 'rect';
 	export let colorScale: string | ((t: number, i: number) => string) | undefined = undefined;
 
-	export let onMouseOverCell: (
+	export let onMouseOverCell: ((
 		event: Event,
 		data: any,
 		el?: SVGRectElement | d3.BaseType
-	) => void | undefined;
-	export let onMouseOutCell: (
+	) => void) | undefined = undefined;
+	export let onMouseOutCell: ((
 		event: Event,
 		data: any,
 		el?: SVGRectElement | d3.BaseType
-	) => void | undefined;
-	export let onMouseOutSvg: (
+	) => void) | undefined = undefined;
+	export let onMouseOutSvg: ((
 		event: Event,
 		data: any,
 		el?: SVGRectElement | d3.BaseType
-	) => void | undefined;
-	export let showTooltip: (
+	) => void) | undefined = undefined;
+	export let showTooltip: ((
 		event: Event,
 		data: any,
 		el: SVGRectElement | d3.BaseType
-	) => string | undefined;
+	) => string | undefined) | undefined = undefined;
 	export let highlightRow: number | undefined;
 	export let highlightCol: number | undefined;
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tokens, modelMeta, blockIdx, attentionHeadIdx, vectorHeight } from '~/store';
 	import classNames from 'classnames';
-	import { onMount, setContext } from 'svelte';
+	import { onMount, setContext, getContext } from 'svelte';
 	import OperationGroup from './OperationGroup.svelte';
 	import VectorCanvas from './common/VectorCanvas.svelte';
 	import { Tooltip } from 'flowbite-svelte';
@@ -11,6 +11,7 @@
 	export let className: string | undefined = undefined;
 
 	setContext('block-id', 'mlp');
+	const qwenLayout = getContext<boolean>('qwen-original-layout');
 
 	const firstLayerlColor = 'bg-purple-200';
 	const secondLayerColor = 'bg-indigo-200';
@@ -55,7 +56,7 @@
 		data-click="mlp-step-title"
 	>
 		<div class="w-max">
-			<TextbookTooltip id="mlp">MLP</TextbookTooltip>
+			<TextbookTooltip id="mlp">{qwenLayout ? 'Feed-forward · 8 active experts' : 'MLP'}</TextbookTooltip>
 		</div>
 	</div>
 

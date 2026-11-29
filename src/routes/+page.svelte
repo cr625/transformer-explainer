@@ -29,7 +29,7 @@
 	import Embedding from '~/components/Embedding.svelte';
 	import Mlp from '~/components/Mlp.svelte';
 
-	import { onMount } from 'svelte';
+	import { onMount, setContext } from 'svelte';
 	import classNames from 'classnames';
 	import { base } from '$app/paths';
 	import * as ort from 'onnxruntime-web';
@@ -47,11 +47,14 @@
 	ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.0/dist/';
 	ort.env.logLevel = 'error';
 
-	let active = false;
+	export let qwenLayout = false;
+	setContext('qwen-original-layout', qwenLayout);
+	let active = qwenLayout;
 	let appStartTime = Date.now();
 
 	// fetch model
 	onMount(async () => {
+		if (qwenLayout) return;
 		const gpt2Tokenizer = await AutoTokenizer.from_pretrained('Xenova/gpt2');
 		active = true;
 
@@ -182,6 +185,7 @@
 
 <div
 	class:active
+	class:qwen-layout={qwenLayout}
 	class="main-section h-full w-full"
 	style={`--vector-height: ${$vectorHeight}px;--title-height: ${titleHeight}px;--content-height:${vizHeight - titleHeight}px;`}
 >
@@ -202,7 +206,7 @@
 	<div class="sankey opacity-1" class:attention={$expandedBlock.id === 'attention'}>
 		<Sankey />
 	</div>
-	<div class="nodes resize-watch">
+	<div class="nodes resize-watch" inert={qwenLayout}>
 		<div class="steps" class:expanded={!!$expandedBlock.id} bind:offsetHeight={vizHeight}>
 			<Embedding className="step" />
 			<div class="blocks relative">
@@ -211,7 +215,7 @@
 					<Attention className="step" />
 					<Mlp className="step" />
 				</div>
-				<div
+				{#if !qwenLayout}<div
 					class="block-steps next"
 					class:hide={!$isOnBlockTransition}
 					class:initial={$blockIdx === 0}
@@ -220,15 +224,22 @@
 					<Attention className="step" />
 					<Mlp className="step" />
 				</div>
+				{/if}
 				<div class="transition-watch" class:hide={!$isOnBlockTransition}></div>
 			</div>
-			<SubsequentBlocks className="step" />
-			<LinearSoftmax className="step" />
+			{#if qwenLayout}
+				<div class="step continuation"><div class="title">Blocks 48–94</div><div class="content">→</div></div>
+			{:else}
+				<SubsequentBlocks className="step" />
+				<LinearSoftmax className="step" />
+			{/if}
 		</div>
+		{#if !qwenLayout}
 		<WeightPopovers />
 		<BlockTransition />
 		{#if !$isMobile}
 			<Textbook showTextCard={$isTextbookOpen} />
+		{/if}
 		{/if}
 	</div>
 </div>

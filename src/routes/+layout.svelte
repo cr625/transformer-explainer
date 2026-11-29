@@ -66,9 +66,9 @@
 	};
 </script>
 
-{#if $page.route.id === '/qwen-block-47'}
+{#if $page.route.id === '/qwen-block-47' || $page.route.id === '/qwen-block-47-original'}
 	<Topbar isActive={false} />
-	<main class="recorded-main"><slot /></main>
+	<main class="recorded-main" class:original={$page.route.id === '/qwen-block-47-original'}><slot /></main>
 {:else}
 <GTM />
 <div
@@ -98,6 +98,7 @@
 </div> -->
 
 <style lang="scss">
+	main.original {position: static}
 	main.recorded-main { display: block; height: auto; overflow: visible; }
 
 	.alert {

@@ -1,19 +1,6 @@
-<script context="module" lang="ts">
-	const words = ['distant', 'nearby'] as const;
-	const stages = [
-		{ key: 'input', name: 'Block input' },
-		{ key: 'attention_update', name: 'Self-attention update' },
-		{ key: 'after_attention', name: 'After attention addition' },
-		{ key: 'feed_forward_update', name: 'Feed-forward update' },
-		{ key: 'output', name: 'After feed-forward addition' }
-	] as const;
-	type Rows<T> = Record<typeof words[number], Record<typeof stages[number]['key'], T>>;
-	declare const qwenBlock47: { width: number; rows: Rows<string> };
-	declare function decodeQwenRow(encoded: string): number[];
-</script>
-
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { readQwenRecording, words, stages, type Rows } from '~/utils/qwenRecording';
 	import { base } from '$app/paths';
 	import Sankey from '~/components/Sankey.svelte';
 	import VectorCanvas from '~/components/common/VectorCanvas.svelte';
@@ -40,21 +27,10 @@
 		return 'rgb(' + color.map(c => Math.round(248 + (c - 248) * strength)).join(',') + ')';
 	}
 	onMount(() => {
-		function loadRows() {
-			rows = Object.fromEntries(words.map(word => [word, Object.fromEntries(stages.map(({key}) =>
-				[key, decodeQwenRow(qwenBlock47.rows[word][key])]
-			))])) as Rows<number[]>;
-		}
-		if (typeof qwenBlock47 !== 'undefined') {
-			loadRows();
-			return;
-		}
-		const script = document.createElement('script');
-		script.src = base + '/superframes/qwen-block-47-data.js';
-		script.onload = loadRows;
-		script.onerror = () => failed = true;
-		document.head.append(script);
-		return () => { script.onload = null; script.onerror = null; };
+		let mounted = true;
+		readQwenRecording(base).then(data => { if (mounted) rows = data; })
+			.catch(() => { if (mounted) failed = true; });
+		return () => { mounted = false; };
 	});
 </script>
 

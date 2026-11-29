@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 	import * as d3 from 'd3';
 	import tailwindConfig from '../../../tailwind.config';
 	import resolveConfig from 'tailwindcss/resolveConfig';
@@ -9,7 +9,7 @@
 
 	let visibleDimension = Math.floor($vectorHeight * 3.5) * 4;
 	export let active: boolean = false;
-	export let data: number[] = new Array(visibleDimension).fill(0).map((d) => Math.random());
+	export let data: number[] = getContext('qwen-original-layout') ? [] : new Array(visibleDimension).fill(0).map((d) => Math.random());
 	export let colorScale: string | ((t: number, i: number) => string) | undefined = undefined;
 
 	let canvas: HTMLCanvasElement;
@@ -23,6 +23,7 @@
 			: d3.interpolate(theme.colors[colorKey][100], theme.colors[colorKey][400]);
 
 	function drawCanvas() {
+		if (!data.length) return;
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 

@@ -10,7 +10,7 @@
 	export let isActive;
 
 	// Check if current page is about page
-	$: qwenStudy = $page.route.id === '/qwen-block-47';
+	$: qwenStudy = $page.route.id === '/qwen-block-47' || $page.route.id === '/qwen-block-47-original';
 	$: isAboutPage = $page.url.pathname === '/about';
 </script>
 
@@ -31,6 +31,11 @@
 			data-sveltekit-reload
 			class="whitespace-nowrap text-sm font-semibold underline">{qwenStudy ? 'Recorded values' : 'Superframes examples'}</a
 		>
+		{#if $page.route.id === '/qwen-block-47'}
+			<a href={base + '/qwen-block-47-original/'} data-sveltekit-reload class="text-sm underline">Original layout</a>
+		{:else if $page.route.id === '/qwen-block-47-original'}
+			<a href={base + '/qwen-block-47/'} data-sveltekit-reload class="text-sm underline">Vertical paths</a>
+		{/if}
 		<!-- arxiv -->
 		<a
 			href="https://dl.acm.org/doi/pdf/10.1145/3772318.3791725"
