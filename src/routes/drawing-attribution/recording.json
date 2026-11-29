@@ -1,0 +1,27 @@
+{
+	"checkpoint": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+	"revision": "ac9c66cc9b46af7306746a9250f23d47083d689e",
+	"measurement_sha256": "1fb0c9d7d37c45e4a0cb768c319d1ec9cbc31cca2855f5e727d45619a451ca15",
+	"runs": [
+		{
+			"key": "boa-first.hat-A.speaker0.location0",
+			"label": "Original",
+			"prompt": "The narrator stood by the door. The grown-ups stood by the window. They looked at the same drawing. The narrator described it as a boa constrictor digesting an elephant. The grown-ups described it as a hat.\n\nAccording to the grown-ups, what did the drawing show?\nA. A hat.\nB. A boa constrictor digesting an elephant.\nAnswer A or B.",
+			"excerpt": [" The", " narrator", " described", " it"],
+			"logits": {
+				"A": 38.25,
+				"B": 21.0
+			}
+		},
+		{
+			"key": "boa-first.hat-A.speaker1.location0",
+			"label": "Speakers exchanged",
+			"prompt": "The narrator stood by the door. The grown-ups stood by the window. They looked at the same drawing. The grown-ups described it as a boa constrictor digesting an elephant. The narrator described it as a hat.\n\nAccording to the grown-ups, what did the drawing show?\nA. A hat.\nB. A boa constrictor digesting an elephant.\nAnswer A or B.",
+			"excerpt": [" The", " grown", "-ups", " described"],
+			"logits": {
+				"A": 24.125,
+				"B": 39.5
+			}
+		}
+	]
+}

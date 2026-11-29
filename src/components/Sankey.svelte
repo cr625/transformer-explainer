@@ -52,6 +52,7 @@
 	>;
 
 	// A recorded block supplies its own connections between the visible stage nodes.
+	export let embedded = false;
 	export let recordedLinks: PathMap[string] | null = null;
 
 	const backPaths = [
@@ -548,12 +549,19 @@
 			? [{ dataMap: { recorded: recordedLinks }, svg }]
 			: [{ dataMap: pathMap, svg }, { dataMap: backPathMap, svg: svgBack }];
 		layers.forEach(({ dataMap, svg }) => {
+			// Homepage paths use document coordinates. An embedded SVG has a local origin.
+			let transform = recordedLinks ? 'matrix(0 1 1 0 0 0)' : null;
+			const node = svg.node();
+			if (embedded && node) {
+				const origin = node.getBoundingClientRect();
+				transform = `translate(${-origin.left - window.scrollX} ${-origin.top - window.scrollY})`;
+			}
 			const g = svg
 				.selectAll('g.path-group')
 				.data(Object.keys(dataMap))
 				.join('g')
 				.attr('class', (d) => `path-group ${d}`)
-				.attr('transform', recordedLinks ? 'matrix(0 1 1 0 0 0)' : null);
+				.attr('transform', transform);
 
 			g.selectAll('path.sankey-path')
 				.data((d) => {

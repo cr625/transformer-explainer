@@ -23,9 +23,10 @@
 	setContext('block-id', 'attention');
 	const blockId = getContext('block-id');
 	const qwenLayout = getContext<boolean>('qwen-original-layout');
+	const drawingLayout = getContext<boolean>('drawing-layout');
 	// The last two lanes are alternative modifiers at position 39 in independent runs.
 	$: visibleMask = qwenLayout ? $tokens.map((_, query) =>
-		$tokens.map((_, key) => Number(key <= query && !(query === $tokens.length - 1 && key === query - 1)))
+		$tokens.map((_, key) => Number(key <= query && (drawingLayout || !(query === $tokens.length - 1 && key === query - 1))))
 	) : [];
 	$: isAttentionExpanded = $expandedBlock.id === blockId;
 
@@ -60,7 +61,7 @@
 		data-click="attention-step-title"
 	>
 		<div class="w-max">
-			<TextbookTooltip id="self-attention">Multi-head Self Attention</TextbookTooltip>
+			<TextbookTooltip id="self-attention">{drawingLayout ? "Self-attention · 64 query heads" : "Multi-head Self Attention"}</TextbookTooltip>
 		</div>
 	</div>
 	<div class="content relative">

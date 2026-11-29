@@ -66,7 +66,7 @@
 	};
 </script>
 
-{#if $page.route.id === '/qwen-block-47' || $page.route.id === '/qwen-block-47-original'}
+{#if $page.route.id === '/drawing-attribution' || $page.route.id === '/qwen-block-47' || $page.route.id === '/qwen-block-47-original'}
 	<Topbar isActive={false} />
 	<main class="recorded-main" class:original={$page.route.id === '/qwen-block-47-original'}><slot /></main>
 {:else}

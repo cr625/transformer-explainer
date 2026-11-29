@@ -48,6 +48,8 @@
 	ort.env.logLevel = 'error';
 
 	export let qwenLayout = false;
+	export let drawingLayout = false;
+	setContext('drawing-layout', drawingLayout);
 	setContext('qwen-original-layout', qwenLayout);
 	let active = qwenLayout;
 	let appStartTime = Date.now();
@@ -204,7 +206,7 @@
 		></div>
 	{/if}
 	<div class="sankey opacity-1" class:attention={$expandedBlock.id === 'attention'}>
-		<Sankey />
+		<Sankey embedded={drawingLayout} />
 	</div>
 	<div class="nodes resize-watch" inert={qwenLayout}>
 		<div class="steps" class:expanded={!!$expandedBlock.id} bind:offsetHeight={vizHeight}>
@@ -228,7 +230,14 @@
 				<div class="transition-watch" class:hide={!$isOnBlockTransition}></div>
 			</div>
 			{#if qwenLayout}
-				<div class="step continuation"><div class="title">Blocks 48–94</div><div class="content">→</div></div>
+				<div class="step continuation">
+					<div class="title">{drawingLayout ? 'Blocks 2–94' : 'Blocks 48–94'}</div>
+					<div class="content">
+						{#if drawingLayout}
+							<div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+						{:else}→{/if}
+					</div>
+				</div>
 			{:else}
 				<SubsequentBlocks className="step" />
 				<LinearSoftmax className="step" />
@@ -245,6 +254,9 @@
 </div>
 
 <style lang="scss">
+    .stack { display: flex; gap: 3px; align-items: center; height: 100px; }
+    .stack i { display: block; width: 7px; height: 72px; border: 1px solid #a5afc4; background: #eef1f8; transform: skewY(-14deg); }
+
 	.main-section {
 		opacity: 0;
 		&.active {

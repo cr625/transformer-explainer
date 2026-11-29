@@ -11,21 +11,27 @@
 
 	// Check if current page is about page
 	$: qwenStudy = $page.route.id === '/qwen-block-47' || $page.route.id === '/qwen-block-47-original';
+	$: drawingStudy = $page.route.id === '/drawing-attribution';
 	$: isAboutPage = $page.url.pathname === '/about';
 </script>
 
-<div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive} class:recorded={qwenStudy}>
+<div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive} class:recorded={qwenStudy || drawingStudy}>
 	<div class="logo text-bold text-gray-700" data-click="logo">
 		T<span class="small">RANSFORMER</span> E<span class="small">XPLAINER</span>
 	</div>
 	<div class="inputs flex grow items-center">
 		<div class="input-wrapper w-full" class:active={isActive}>
-			{#if !isAboutPage && !qwenStudy}
+			{#if !isAboutPage && !qwenStudy && !drawingStudy}
 				<InputForm />
 			{/if}
 		</div>
 	</div>
 	<div class="icons flex items-center gap-3">
+        {#if drawingStudy}
+            <a href={base + '/'} data-sveltekit-reload class="whitespace-nowrap text-sm underline">GPT-2 homepage</a>
+        {:else}
+            <a href={base + '/drawing-attribution/'} data-sveltekit-reload class="whitespace-nowrap text-sm font-semibold underline">Drawing comparison</a>
+        {/if}
 		<a
 			href={base + (qwenStudy ? '/superframes/qwen-block-47.html' : '/qwen-block-47/')}
 			data-sveltekit-reload

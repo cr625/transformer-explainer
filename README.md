@@ -6,6 +6,8 @@ Transformer Explainer is an interactive visualization tool designed to help anyo
 
 ## Superframes activation patches
 
+The [drawing comparison](src/routes/drawing-attribution/) places the two Qwen speaker-attribution prompts side by side in the homepage layout. Select a prompt to follow its token excerpt through the architecture and inspect its final A and B logits. Start `npm run dev` and open [the drawing comparison](http://localhost:5173/drawing-attribution/).
+
 Start `npm run dev` and open [block 47 in the original Explainer layout](http://localhost:5173/qwen-block-47-original/). The colored “distant” and “nearby” lanes compare two runs at prompt position 39. Their recorded attention and feed-forward updates appear directly on the paths. Five callouts compare the input, both updates and both residual sums side by side. The default shows dimensions 0–2. Change **First dimension** to inspect the rest of each 4,096-coordinate row. [Original-layout screenshot](static/superframes/qwen-block-47-original-layout.png)
 
 **Superframes examples** also opens the [paired vertical paths](http://localhost:5173/qwen-block-47/). Each word has a separate column running from input to output. Its **Original layout** link switches to the horizontal diagram. [Vertical-path screenshot](static/superframes/qwen-block-47-diagram.png) · [Companion data page and patch scores](static/superframes/qwen-block-47.html)
