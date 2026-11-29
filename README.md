@@ -6,7 +6,9 @@ Transformer Explainer is an interactive visualization tool designed to help anyo
 
 ## Superframes activation patches
 
-Open the [Qwen block 47 page](static/superframes/qwen-block-47.html) in a browser from a local checkout of this branch to compare “distant” and “nearby” at the same prompt position. Both words open side by side at dimensions 0–2. Change the first dimension to inspect the full 4,096-coordinate recording, or show the raw updates that were added at each sublayer. The block diagram below the table marks where the donor state was copied.
+In the app, **Superframes examples** opens the Qwen block 47 diagram. Start `npm run dev` and open [the diagram](http://localhost:5173/qwen-block-47/). The native Sankey and vector components follow “distant” and “nearby” in parallel. Each path shows the block input, the self-attention update and residual sum, then the feed-forward update and residual sum. The default view shows dimensions 0–2. Change **First dimension** to inspect other coordinates.
+
+[Open the diagram screenshot](static/superframes/qwen-block-47-diagram.png) or open the [companion data page](static/superframes/qwen-block-47.html) locally for the full 4,096-coordinate recording and patch scores.
 
 The page navigation also opens two Gemma 3 4B examples. Follow a one-word copy from “beside” to “about”, then select **Inspect dimension** to compare the block 17 donor and recipient with the block 18 readouts. The two-word diagram follows “changes position” into “stays put” through to the answer scores.
 
@@ -16,7 +18,7 @@ To serve just these examples, run this command from the checkout and open [Qwen 
 python3 -m http.server 4179 --bind 127.0.0.1 --directory static
 ```
 
-In the full app, choose **Superframes examples** in the top bar. The original GPT-2 explainer and its citation follow below.
+The original GPT-2 explainer and its citation follow below.
 
 ### Source and evidence
 

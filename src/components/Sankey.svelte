@@ -27,8 +27,8 @@
 
 	const { theme } = resolveConfig(tailwindConfig);
 
-	let svgBackEl: HTMLOrSVGElement;
-	let svgEl: HTMLOrSVGElement;
+	let svgBackEl: SVGSVGElement;
+	let svgEl: SVGSVGElement;
 
 	let resizeObserver: ResizeObserver;
 	let screenWidth: number;
@@ -50,6 +50,9 @@
 			pathGenerator?: (source: DOMRect, target: DOMRect, curve: number) => string;
 		}[]
 	>;
+
+	// A recorded block supplies its own connections between the visible stage nodes.
+	export let recordedLinks: PathMap[string] | null = null;
 
 	const backPaths = [
 		{
@@ -541,15 +544,16 @@
 		const svg = d3.select(svgEl);
 		const svgBack = d3.select(svgBackEl);
 
-		[
-			{ dataMap: pathMap, svg },
-			{ dataMap: backPathMap, svg: svgBack }
-		].forEach(({ dataMap, svg }) => {
+		const layers = recordedLinks
+			? [{ dataMap: { recorded: recordedLinks }, svg }]
+			: [{ dataMap: pathMap, svg }, { dataMap: backPathMap, svg: svgBack }];
+		layers.forEach(({ dataMap, svg }) => {
 			const g = svg
 				.selectAll('g.path-group')
 				.data(Object.keys(dataMap))
 				.join('g')
-				.attr('class', (d) => `path-group ${d}`);
+				.attr('class', (d) => `path-group ${d}`)
+				.attr('transform', recordedLinks ? 'matrix(0 1 1 0 0 0)' : null);
 
 			g.selectAll('path.sankey-path')
 				.data((d) => {
@@ -564,7 +568,7 @@
 
 							const curveOffset = curve || defaultCurveOffset;
 
-							const generator = pathGenerator || defaultPathGenerator;
+							const generator = pathGenerator || (recordedLinks ? verticalPathGenerator : defaultPathGenerator);
 							const path = source && target ? generator(source, target, curveOffset) : '';
 
 							const isLast = targets.length > 1 && i === sources.length - 1;
@@ -612,9 +616,13 @@
 		});
 	};
 
-	const defaultPathGenerator = (source, target, curve: number) => {
-		const scrollTop = window.scrollY;
-		const scrollLeft = window.scrollX;
+	const verticalPathGenerator = (source: DOMRect, target: DOMRect, curve: number) => {
+		const box = svgEl.getBoundingClientRect();
+		const transpose = (r: DOMRect) => new DOMRect(r.top - box.top, r.left - box.left, r.height, r.width);
+		return defaultPathGenerator(transpose(source), transpose(target), curve, 0, 0);
+	};
+
+	const defaultPathGenerator = (source: DOMRect, target: DOMRect, curve: number, scrollLeft = window.scrollX, scrollTop = window.scrollY) => {
 		const { curveOffset } = pathAdjustor(source, target, curve);
 
 		return `
@@ -636,6 +644,15 @@
 	};
 
 	onMount(() => {
+		if (recordedLinks) {
+			const observer = new ResizeObserver(drawPath);
+			observer.observe(svgEl);
+			for (const stage of svgEl.closest('[data-recorded-block]')?.querySelectorAll('[data-stage]') ?? []) {
+				observer.observe(stage);
+			}
+			drawPath();
+			return () => observer.disconnect();
+		}
 		createGradients();
 
 		const updateSvgs = () => {
@@ -665,7 +682,7 @@
 	});
 
 	$: if (typeof window !== 'undefined') {
-		if ($tokens) {
+		if ($tokens && !recordedLinks) {
 			drawPath();
 			drawResidualPath();
 		}

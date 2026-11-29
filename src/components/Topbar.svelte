@@ -10,25 +10,26 @@
 	export let isActive;
 
 	// Check if current page is about page
+	$: qwenStudy = $page.route.id === '/qwen-block-47';
 	$: isAboutPage = $page.url.pathname === '/about';
 </script>
 
-<div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive}>
+<div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive} class:recorded={qwenStudy}>
 	<div class="logo text-bold text-gray-700" data-click="logo">
 		T<span class="small">RANSFORMER</span> E<span class="small">XPLAINER</span>
 	</div>
 	<div class="inputs flex grow items-center">
 		<div class="input-wrapper w-full" class:active={isActive}>
-			{#if !isAboutPage}
+			{#if !isAboutPage && !qwenStudy}
 				<InputForm />
 			{/if}
 		</div>
 	</div>
 	<div class="icons flex items-center gap-3">
 		<a
-			href={base + '/superframes/qwen-block-47.html'}
+			href={base + (qwenStudy ? '/superframes/qwen-block-47.html' : '/qwen-block-47/')}
 			data-sveltekit-reload
-			class="whitespace-nowrap text-sm font-semibold underline">Superframes examples</a
+			class="whitespace-nowrap text-sm font-semibold underline">{qwenStudy ? 'Recorded values' : 'Superframes examples'}</a
 		>
 		<!-- arxiv -->
 		<a
@@ -96,6 +97,12 @@
 </div>
 
 <style lang="scss">
+	@media (max-width: 680px) {
+		.top-bar.recorded {padding-inline: .8rem; gap: .2rem .5rem; flex-wrap: wrap}
+		.recorded .inputs, .recorded .icons a[target] {display: none}
+		.recorded .icons {margin-left: auto}
+	}
+
 	.top-bar {
 		background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 60%, rgba(255, 255, 255, 0) 100%);
 		.input-wrapper {

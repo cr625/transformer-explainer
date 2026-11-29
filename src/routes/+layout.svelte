@@ -66,6 +66,10 @@
 	};
 </script>
 
+{#if $page.route.id === '/qwen-block-47'}
+	<Topbar isActive={false} />
+	<main class="recorded-main"><slot /></main>
+{:else}
 <GTM />
 <div
 	id="app"
@@ -87,12 +91,15 @@
 		<Article></Article>
 	</div>
 </div>
+{/if}
 
 <!-- <div class="alert">
 	<Alert />
 </div> -->
 
 <style lang="scss">
+	main.recorded-main { display: block; height: auto; overflow: visible; }
+
 	.alert {
 		position: fixed;
 		bottom: 1rem;

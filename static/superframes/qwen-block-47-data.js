@@ -1,5 +1,16 @@
+// Each BF16 bit pattern is the high half of an IEEE 754 single-precision float.
+function decodeQwenRow(encoded) {
+  const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+  const bits = new DataView(bytes.buffer);
+  const float = new DataView(new ArrayBuffer(4));
+  return Array.from({length: bytes.length / 2}, (_, i) => {
+    float.setUint16(0, bits.getUint16(i * 2, true));
+    return float.getFloat32(0);
+  });
+}
+
 // Recorded activation rows, one little-endian BF16 value per coordinate.
-const qwenBlock47 = {
+globalThis.qwenBlock47 = {
   "checkpoint": "Qwen/Qwen3-235B-A22B-Instruct-2507",
   "revision": "ac9c66cc9b46af7306746a9250f23d47083d689e",
   "block": 47,

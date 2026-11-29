@@ -1,16 +1,5 @@
-// Each BF16 bit pattern is the high half of an IEEE 754 single-precision float.
-function decodeRow(encoded) {
-  const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
-  const bits = new DataView(bytes.buffer);
-  const float = new DataView(new ArrayBuffer(4));
-  return Array.from({length: qwenBlock47.width}, (_, i) => {
-    float.setUint16(0, bits.getUint16(i * 2, true));
-    return float.getFloat32(0);
-  });
-}
-
 const rows = Object.fromEntries(Object.entries(qwenBlock47.rows).map(([word, stages]) =>
-  [word, Object.fromEntries(Object.entries(stages).map(([stage, row]) => [stage, decodeRow(row)]))]
+  [word, Object.fromEntries(Object.entries(stages).map(([stage, row]) => [stage, decodeQwenRow(row)]))]
 ));
 const stages = [
   ['input', 'Block input'],
